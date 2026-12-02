@@ -1,50 +1,38 @@
+import random
+from entidades import *
 from funciones import *
 
-notas = []
+nombre = input("Nombre de tu personaje: ")
+jugador = crear_personaje(nombre)
+mostrar_personaje(jugador)
+
 opcion = 0
 
-while opcion != 7:
+while opcion != 5 and jugador["vida_actual"] > 0:
     print()
-    print("=== SISTEMA DE GESTIÓN DE NOTAS ===")
-    print("1. Agregar nota")
-    print("2. Ver notas")
-    print("3. Calcular promedio")
-    print("4. Buscar nota mayor")
-    print("5. Calcular media")
-    print("6. Ver solamente notas impares")
-    print("7. Salir")
-    opcion = int(input("Seleccione una opción: "))
+    print("=== RPG ===")
+    print("1. Ver personaje")
+    print("2. Usar poción")
+    print("3. Visitar tienda")
+    print("4. Combatir")
+    print("5. Salir")
+    opcion = int(input("Elegí una opción: "))
 
     if opcion == 1:
-        nota = int(input("Ingrese la nota: "))
-        notas.append(nota)
+        mostrar_personaje(jugador)
 
     elif opcion == 2:
-        ver_notas(notas)
+        usar_pocion(jugador)
 
     elif opcion == 3:
-        if notas == []:
-            print("No hay notas.")
-        else:
-            print("Promedio:", calcular_promedio(notas))
+        visitar_tienda(jugador, catalogo_armas, catalogo_armaduras)
 
     elif opcion == 4:
-        if notas == []:
-            print("No hay notas.")
-        else:
-            print("Nota mayor:", buscar_nota_mayor(notas))
+        clave = random.choice(list(catalogo_enemigos))
+        iniciar_combate(jugador, catalogo_enemigos[clave])
 
     elif opcion == 5:
-        if notas == []:
-            print("No hay notas.")
-        else:
-            print("Media:", calcular_media(notas))
-
-    elif opcion == 6:
-        ver_notas(obtener_impares(notas))
-
-    elif opcion == 7:
-        print("Chau")
+        print("Hasta luego")
 
     else:
         print("Opción inválida.")
